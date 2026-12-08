@@ -1,11 +1,19 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { Command } from "commander";
 import { DaemonConnectionError } from "@getpaseo/client/internal/daemon-client";
 import {
+  addRunOptions,
   resolveExistingRunWorkspace,
   resolveRunCallerAgentId,
   runRunCommand,
   type AgentRunOptions,
 } from "./run";
+
+it("advertises current Claude model examples in run help", () => {
+  const help = addRunOptions(new Command("run")).helpInformation();
+  expect(help).toContain("claude-sonnet-5-5");
+  expect(help).toContain("claude-haiku-4-5");
+});
 
 const daemonTarget = { kind: "endpoint" as const, host: "example.test:12345" };
 
